@@ -1,6 +1,7 @@
 import { Fragment, useState, type ChangeEvent, type FocusEvent } from "react";
 import type { Book } from "../mocks/books";
 import styles from "./styles.module.css";
+import { BookItem } from "./Book";
 
 interface BookListProps {
     books: Book[];
@@ -145,13 +146,7 @@ export const BookList = ({ books }: BookListProps) => {
             /> */}
             <div className={styles.bookList}>
                 {optimizedFilterMethod(books).map((book) => (
-                    <div key={book.id} className={styles.bookContainer}>
-                        <p>Title: {book.title}</p>
-                        <p>Author: {book.author}</p>
-                        <p>Country: {book.country}</p>
-                        <p>Genre: {book.genre}</p>
-                        <p>Year: {book.year}</p>
-                    </div>
+                    <BookItem key={book.id} book={book} />
                 ))}
             </div>
         </>
