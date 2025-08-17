@@ -14,7 +14,6 @@ type FilterValue<T extends FilterKey> = {
     value: string;
     type: "text" | "number";
     name: T;
-    isActive: boolean;
 };
 
 type Filter = Partial<{
@@ -33,21 +32,18 @@ export const BookList = ({ books }: BookListProps) => {
             value: "",
             type: "text",
             name: "author",
-            isActive: false,
         },
         title: {
             label: "Title",
             value: "",
             type: "text",
             name: "title",
-            isActive: false,
         },
         genre: {
             label: "Genre",
             value: "",
             type: "text",
             name: "genre",
-            isActive: false,
         },
     });
 
